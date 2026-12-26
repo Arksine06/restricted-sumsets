@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RestrictedSumsets.lower_bound",
+    "RestrictedSumsets.classification",
+    "RestrictedSumsets.count_by_h",
+    "RestrictedSumsets.zero_divisors"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

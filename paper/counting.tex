@@ -1,0 +1,68 @@
+\section{Counting the equality cases}\label{sec:count}
+Let \(N=|G|\) and \(G[p]=\{d\in G:pd=0\}\). The classification counts
+actual subsets, including their translates, for each fixed number of summands.
+
+\begin{cor}\label{cor:count}
+Suppose \(2\le h\le n-2\) and \(p>W+1\). Let \(M_G(n,h)\)
+be the number of \(n\)-subsets \(X\) of \(G\) with
+\(\lvert\rS hX\rvert=W+1\). Then
+\[
+ M_G(4,2)=N\binom{(N-1)/2}{2}.
+\]
+For \(n\ge5\) we have
+\[
+ M_G(n,h)=\frac{N(N-1)}2+
+ \begin{cases}
+ \displaystyle\frac{2N(|G[p]|-1)}{p-1},
+     &(p,k,l)=(11,3,3)\ \mathrm{or}\ (17,3,5),\\[4pt]
+ 0,&\mathrm{otherwise}.
+ \end{cases}
+\]
+\end{cor}
+\begin{proof}
+When \(n=4\), fix a pair sum \(c\in G\). The involution \(x\mapsto c-x\)
+has one fixed point, since \(N\) is odd. Its \((N-1)/2\) two-element
+orbits give disjoint pairs. The union of any two is a parallelogram,
+and all parallelograms arise this way by Corollary~\ref{cor:full}.
+The total of the four elements is \(2c\), which determines \(c\)
+uniquely. Thus no four-set is counted twice.
+
+For \(n\ge5\), we have \(l\ge3\) and \(p\ge n+2\).
+There are \(N(N-1)\) choices for the initial term and nonzero step of a
+progression. Each set occurs twice, by reversal. To see that these are
+the only representations, suppose a set with step \(d\) also has step
+\(e\). Subtract two consecutive terms of the latter representation and
+reverse that representation if necessary to get \(e=ud\), \(1\le u<n\).
+If \(u\ge2\), adding \(e\) to the points at indices \(n-u,n-u+1\)
+in the first representation gives the two outside indices \(n,n+1\),
+since \(d\) has order at least \(n+2\). Only the final point of a
+progression with step \(e\) can leave the set upon adding \(e\).
+Hence \(u=1\). For a fixed step the initial term is the unique point
+without a predecessor.
+
+For an exceptional triple, let \(E\) be the corresponding residue set
+\(E_{11}\) or \(E_{17}\) of Section~\ref{sec:finite}. It contains
+\(0,1\). Write its copies as \(a+Ed\) with \(a\in G\) and
+\(0\ne d\in G[p]\). If \(a+Ed=b+Ee\), then both \(b\) and \(b+e\)
+lie in \(a+\langle d\rangle\). Consequently \(b=a+ud\) and \(e=vd\)
+for unique \(u,v\in\F_p\), \(v\ne0\). The equality is then equivalent
+to \(u+vE=E\). Conversely every such pair gives a representation.
+To compute the stabilizer, conjugate by the affine map taking
+\(B_p\) to \(E\). The sum of \(B_p\) is zero, since multiplication
+by a nonidentity square permutes it. Hence any affine map preserving
+\(B_p\) has zero translation part, as \(0<|B_p|<p\). Its multiplier
+can be any nonzero square and nothing else. This gives exactly
+\((p-1)/2\) representations. The same pullback of two consecutive terms would turn any
+progression representation of a copy into one of \(E\), excluded by the
+finite classification. This accounts for the additional term without
+overlap.
+\end{proof}
+
+For example, the two groups of order \(121\) have \(7260\) six-term
+progressions each. They have different numbers of exceptional
+sets, because the sizes of their \(11\)-torsion subgroups are \(11\)
+and \(121\), respectively. In particular,
+\[
+ M_{\Z/121\Z}(6,3)=7260+242=7502,\qquad
+ M_{(\Z/11\Z)^2}(6,3)=7260+2904=10164.
+\]

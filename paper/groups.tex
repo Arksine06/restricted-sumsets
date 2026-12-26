@@ -1,0 +1,201 @@
+\section{Rigidity in a prime quotient}\label{sec:projection}
+
+Return to \(2\le k\le l\) and \(p>W+1\).
+We prove the strict-range lower bound along with a stronger assertion
+when equality holds. The latter will let us recover the labels of all
+the points of \(X\) from a projection to a prime field.
+
+Translate a member of \(X\) to zero and replace \(G\) temporarily by
+\(G_0=\langle X-X\rangle\). Keep \(p\) as the least prime divisor of
+the \emph{original} group order. Choose any surjection
+\(\pi:G_0\to\F_q\) onto a group of prime order. Such a quotient exists
+by taking a maximal proper subgroup. Then \(q\ge p\), and \(\pi(X)\)
+has at least two elements. Write \(Y=\rS kX\).
+
+\begin{prop}\label{prop:projection}
+We have \(|Y|\ge W+1\). If \(l\ge3\) and \(|Y|=W+1\), then
+\(\pi\) is injective on both \(Y\) and \(X\).
+\end{prop}
+
+\subsection{One multiplicity for each projected sum}
+For the lower bound use induction on \(n\) in the original group \(G\),
+allowing any number of summands from \(0\) to \(n\) in the strict range.
+The cases \(k=0,1\) are immediate, including their complements.
+Assume the bound for all smaller sets.
+Write \(n_a=|X\cap\pi^{-1}(a)|\). For a vector of integers
+\(0\le j_a\le n_a\), \(\sum_a j_a=k\), define
+\[
+ r(j)=\sum_a j_a a,\qquad w(j)=\sum_a j_a(n_a-j_a),\qquad
+ d_r=1+\max_{r(j)=r} w(j)\quad(r\in\pi(Y)).
+\]
+Set \(d_r=0\) for \(r\notin\pi(Y)\). Then \(d_r\le W+1<p\)
+since \(w(j)\le(\sum j_a)(\sum(n_a-j_a))\).
+
+\begin{lemma}\label{lem:multiplicity}
+For each \(r\in\pi(Y)\), \(|Y\cap\pi^{-1}(r)|\ge d_r\).
+Moreover the polynomial
+\[
+ f(z)=\prod_{r\in\pi(Y)}(z-r)^{d_r}
+\]
+annihilates \(Z=\rho(M)\) for multiplication by \(z\) modulo
+\(P(z)=\prod_{a\in\pi(X)}(z-a)^{n_a}\) over \(\F_q\).
+\end{lemma}
+\begin{proof}
+Fix \(j\). Each nonempty fiber has fewer than \(n\) elements because
+\(\pi(X)\) has at least two elements. Since
+\(1+j_a(n_a-j_a)\le W+1<p\), induction applied to this fiber as a
+subset of \(G\) gives at least \(1+j_a(n_a-j_a)\) distinct
+\(j_a\)-term sums. Empty and full selections give singletons.
+
+For clarity, the ordinary sumset bound used to add the fibers is
+\(|C+D|\ge\min(p,|C|+|D|-1)\) for nonempty subsets of any
+subgroup of the original group. To see this, suppose \(|C+D|<p\)
+and induct on \(|D|\), the singleton case being immediate. If some
+\(D+t\) meets \(C\) without being contained in it, replace the pair
+by \(C\cup(D+t),C\cap(D+t)\). Their sizes have the same sum,
+the second is smaller, and their sumset lies in \(C+D+t\).
+Otherwise \(D+c-d\subseteq C\) for every \(c\in C,d\in D\),
+so \(C\) is invariant under \(\langle D-D\rangle\), impossible
+for \(|D|\ge2\). Adding the selected sumsets now gives at least
+\(1+w(j)\) distinct sums over \(r(j)\). We take the maximum among
+vectors projecting to the same \(r\), since different vectors may
+produce overlapping sums.
+
+For the second assertion use the Chinese remainder decomposition of
+\(\F_q[z]/(P)\). On the block at \(a\), multiplication by \(z\)
+has the form \(aI+J_a\), where \(J_a\) shifts the basis of powers
+of \(z-a\) by one. Decompose the exterior space according to the
+number \(j_a\) of factors taken from each block. On the component
+indexed by \(j\), \(Z-r(j)I\) raises the sum of the local indices
+by one. The difference between the largest and smallest such sums
+is \(w(j)\). Thus the exponent \(1+w(j)\) suffices on this
+component, and the same maximum defining \(d_r\) suffices on their
+direct sum.
+\end{proof}
+
+Lemmas~\ref{lem:bound} and \ref{lem:multiplicity} give
+\begin{equation}\label{eq:squeeze}
+ |Y|\ \ge\ \deg f=\sum_{r\in\pi(Y)}d_r\ \ge\ W+1 .
+\end{equation}
+This closes the induction. Henceforth suppose \(l\ge3\) and
+\(|Y|=W+1\), so both inequalities are equalities.
+
+\subsection{A one-position operator and the Frobenius map}
+\begin{lemma}\label{lem:one}
+Let \(g\in\F_q[z]\) have degree at most \(W\). If
+\(g(Z)=\rho(N)\) for some endomorphism \(N\) of the underlying
+\(n\)-dimensional space, then \(g\) has degree at most one.
+\end{lemma}
+\begin{proof}
+Suppose \(g\) has degree \(r\ge2\) and leading coefficient \(c\).
+In the original monomial basis, write \([u,v']\) for the wedge
+formed by adding \(u,v'\) to the last two indices of
+\((0,\ldots,k-1)\), where \(0\le u\le v'\le l\).
+Thus \([0,0]=v\) and \([0,1]=Av=Zv\).
+The coefficient of \([1,2]\) in \(A^3v\) is 2. In \(A^4v\) the
+coefficients of \([1,3]\) and \([2,2]\) are 3 and 2, respectively.
+Indeed, only the last two indices can move. For \([1,j]\) the
+penultimate index can move after any of the \(j\) moves of the last
+index. The only predecessor of \([2,2]\) is \([1,2]\).
+
+For \(r=2,3\), the component of \(g(Z)Av\) of degree \(r+1\)
+is \(cA^{r+1}v\). Its coefficient at \([1,r]\) is nonzero.
+But the index sets of \([0,1]\) and \([1,r]\) differ by two
+replacements, and \(\rho(N)\) can replace at most one index.
+
+For \(r\ge4\) apply \(B^{r-4}\) to \(g(Z)v\). Only its leading
+term \(cA^rv\) can contribute in degree 4. By \eqref{eq:string}
+the degree-four component after lowering is a nonzero multiple of
+\(A^4v\), so its coefficient at \([2,2]\) is nonzero.
+On the other hand \(Bv=0\) gives
+\[
+    B\rho(N)v=[B,\rho(N)]v=\rho([F,N])v .
+\]
+Iterating shows that \(B^{r-4}\rho(N)v\) is still the result of a
+single-position operator applied to \(v\), and hence has zero
+coefficient at \([2,2]\). This is the required contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:projection}]
+Let \(g\) be the remainder of \(z^q\) modulo \(f\). By
+\eqref{eq:squeeze} its degree is at most \(W\), and
+\[
+                 g(Z)=Z^q=\rho(M^q).
+\]
+For the last equality expand on the tensor power. The position
+operators commute, so in characteristic \(q\) the \(q\)-th power of
+their sum is the sum of their \(q\)-th powers. The identity descends
+to the exterior power. Applying Lemma~\ref{lem:one} to \(N=M^q\) now shows that \(g\)
+is affine linear.
+
+For each \(r\in\pi(Y)\) we have \(g(r)=r^q=r\). There are at least
+two such \(r\), since we can choose two points of distinct projection
+and append the same \(k-1\) further points to either one.
+Thus \(g(z)=z\), and \(f\) divides the squarefree polynomial \(z^q-z\).
+Every \(d_r\) equals 1. Equation~\eqref{eq:squeeze} gives
+\(|\pi(Y)|=|Y|\), proving injectivity on \(Y\).
+If two different points of \(X\) had the same projection, appending
+the same \(k-1\) further points would contradict this injectivity.
+\end{proof}
+
+\section{Lifting the classification}\label{sec:lift}
+Suppose \(2\le k\le l\), \(l\ge3\), \(p>W+1\) and \(|Y|=W+1\).
+Because \(\pi\) is injective on \(X\), the image of \(Y\) equals
+\(\rS k{\pi(X)}\). It has size \(W+1\). Apply the prime-field
+classification with \(q\ge p>W+1\). For \(k\ge3\) this was proved in
+Section~\ref{sec:rank}. For \(k=2\) we use the calculation in
+Appendix~\ref{sec:pairs}.
+
+\begin{lemma}\label{lem:pair}
+An equality of sums of two distinct points on each side in \(\pi(X)\)
+lifts to an equality in \(X\).
+\end{lemma}
+\begin{proof}
+If the pairs meet, cancel their common point and use injectivity on
+\(X\). Otherwise adjoin the same \(k-2\) points disjoint from the four
+involved, possible since \(n-4\ge k-2\). Use injectivity on \(Y\)
+and cancel the added sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If \(\pi(X)\) is a progression, label the points \(x_0,\ldots,x_{n-1}\)
+of \(X\) in its order. For \(0\le i<j\le n-2\) and \(j-i\ge2\),
+Lemma~\ref{lem:pair} gives \(x_{i+1}+x_j=x_i+x_{j+1}\).
+Put \(\Delta_i=x_{i+1}-x_i\). Then \(\Delta_i=\Delta_0\) for
+\(2\le i\le n-2\), and \(\Delta_1=\Delta_3\) since \(n\ge5\).
+Thus \(X\) is a progression.
+
+Otherwise \(q=W+2\in\{11,17\}\), forcing \(p=q\).
+Label the points by their corresponding \emph{residues} in \(E_q\)
+under an affine parametrization of the projected set. Translate so
+\(x_0=0\) and put \(e=x_1\ne0\). We spell out the relations in the
+original group, where division by \(q\) would be invalid.
+
+For \(q=11\), Lemma~\ref{lem:pair} gives the relations
+\[
+ x_5=e+x_4,\qquad e+x_5=x_2+x_4,\qquad
+ x_7=x_2+x_5,\qquad x_2+x_7=x_4+x_5,\qquad e=x_5+x_7 .
+\]
+They give in turn \(x_2=2e,\ x_4=2x_2,\ x_5=5e,\ x_7=7e\)
+and \(11e=0\).
+
+For \(q=17\), use
+\begin{gather*}
+ x_{13}=e+x_{12},\qquad x_{14}=e+x_{13}=x_2+x_{12},
+ \qquad x_{12}=x_2+x_{10},\\
+ e+x_4=x_{10}+x_{12},\qquad x_{10}=x_{13}+x_{14},
+ \qquad e=x_4+x_{14}.
+\end{gather*}
+These give \(x_2=2e\) and \(x_{10}=-7e\), hence
+\(x_{12}=-5e,\ x_{13}=-4e,\ x_{14}=-3e,\ x_4=-13e\).
+The final relation gives \(17e=0\). In either case \(e\) has order
+exactly \(q\), and \(x_i=ie\) for every label. Restoring the translation
+gives the claimed embedding.
+
+Conversely the step of a progression has order at least \(p>W+1\).
+The index sums run through an interval of length \(W+1\) as in
+Lemma~\ref{lem:recover}, without collisions modulo the order of the
+step. The two exceptional patterns attain equality by the finite
+calculation and injectivity of the embedding. Translations and
+complementation of the number of summands preserve cardinality.
+\end{proof}

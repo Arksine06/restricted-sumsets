@@ -1,0 +1,231 @@
+\section{Separation in every characteristic above the bound}\label{sec:rank}
+
+\subsection{A uniform functional for \texorpdfstring{\(s\ge8\)}{s at least 8}}
+Choose
+\[
+ a=\min\{k,\lfloor(s+1)/2\rfloor\},\qquad b=s+1-a,\qquad t=a-1 .
+\]
+Then \(3\le a\le b\) and \(b\le l\). Indeed, if \(a=k\) use
+\(s+1\le k+l\), and otherwise \(b=\lceil(s+1)/2\rceil\le l\).
+In the \(a\) by \(b\) rectangle only \(j=a-1\) survives in
+\eqref{eq:hook}, because \(s-j\le b\) and \(j<a\).
+Its tuple is \((1,2,\dots,t,s)\).
+
+We use variables \(z_1,\ldots,z_t,y\), in that order. Write them
+collectively as \(u_1,\ldots,u_a\). For a homogeneous alternating polynomial
+\(P\) of degree \(\binom a2+s\), let \([I]\) denote the vector
+indexed by an increasing tuple \(I\) in the reversed basis. Define
+\begin{equation}\label{eq:func}
+ D([I])=\left(\prod_{i\in I}i!\right)
+       [u_1^{i_1}\cdots u_a^{i_a}]\,P
+\end{equation}
+on the smaller tuple space. Suppose \(P\) is invariant under
+simultaneous translation and has individual degrees at most \(s\).
+Then \(D\) kills the one-box operator. Indeed
+\(\sum_j\partial_{u_j}P=0\). Extract the coefficient of a tuple one
+level lower and multiply by its product of factorials. The \(j\)-th
+derivative contributes exactly the weight in \eqref{eq:func} for
+raising entry \(j\) by one. Collisions give zero by alternation, and
+indices exceeding \(s=a+b-1\) give zero by the degree bound.
+The factorials in \eqref{eq:func} are units since \(s<q\).
+
+\begin{lemma}\label{lem:large}
+For \(s\ge8\) such a homogeneous \(P\) exists with
+\([z_1 z_2^2\cdots z_t^t y^s]P\ne0\).
+\end{lemma}
+\begin{proof}
+Group the labels \(1,\ldots,t\) into consecutive pairs, starting
+from the right. If \(t\) is odd, label 1 remains unpaired.
+Let \(I\) be the set of smaller labels of the pairs, and set
+\[
+ R=\prod_{i\in I}(z_i-z_{i+1})^{2i+1},\qquad
+ T=
+ \begin{cases}
+ (y-z_1)^4(y-z_2)^{s-4},&t\text{ even},\\
+ (y-z_1)^{s-2}(y-z_2)(y-z_3)(z_2-z_1),&t\text{ odd}.
+ \end{cases}
+\]
+Take the signed sum of \(RT\) over all permutations of the \(a\)
+variables to form \(P\), without dividing by \(a!\). All factors
+are differences. Each exponent \(2i+1\) is the sum of the labels
+of a pair, and the extra factor \(z_2-z_1\) accounts for the
+unpaired label in the odd case. Thus \(P\) is homogeneous of the
+specified degree.
+
+Before alternation \(y\) has degree \(s\). The degrees of the first
+two other variables are bounded by \(7,s-1\) in the even case, and
+those of the first three by \(s-1,7,6\) in the odd case.
+The remaining degrees are at most \(2t-1<s\).
+Only permutations fixing \(y\) can contribute to our coefficient.
+Each factor involving \(y\) must supply its leading term.
+In the odd case the unpaired variable must receive exponent 1
+from \(z_2-z_1\), since every requested exponent is positive.
+
+Now read the pairs in increasing order. At the pair \((i,i+1)\)
+the available exponents are \(i,i+1,\ldots,t\), of which only
+\(i,i+1\) sum to \(2i+1\). Thus the contributing permutations
+are exactly the independent swaps within pairs. Each swap changes
+both the permutation sign and the sign of the binomial term. The
+coefficient is consequently
+\[
+ (-1)^{t\bmod 2}
+ \prod_{i\in I}\left(2(-1)^{i+1}\binom{2i+1}{i}\right).
+\]
+It is nonzero because \(2i+1<s<q\) for every pair.
+\end{proof}
+
+\subsection{Seven small functionals}
+For \(2\le s\le7\), Table~\ref{tab:dual} supplies functionals whenever the
+listed rectangle fits inside the original one. In each row order the
+increasing \(a\)-tuples from \(\{0,\ldots,a+b-1\}\) of sum
+\(\binom a2+s\) lexicographically. The entries of \(D\) are given in
+that order. To verify the table, take each tuple of sum one less,
+increase each index in turn by one, and add the entries for the legal
+outputs. These sums are all zero. For example, the two tuples in the
+first row are \(014,023\), both successors of \(013\).
+The last column is the alternating hook sum \eqref{eq:hook}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}c r l r@{}}
+\toprule
+\(a,b\)&\(s\)& Values of \(D\)&\(D(P_s)\)\\
+\midrule
+\(3,3\)&2&\((-1,1)\)&\(-2\)\\
+\(3,3\)&3&\((1,-1,1)\)&3\\
+\(3,4\)&4&\((1,-1,1,0)\)&2\\
+\(3,5\)&5&\((-2,2,-1,-1,1)\)&\(-5\)\\
+\(3,5\)&6&\((0,-1,2,1,-1,1)\)&1\\
+\(3,7\)&7&\((3,-3,2,-1,1,-1,1,0)\)&7\\
+\(4,5\)&7&\((4,-5,-4,1,5,-3,3,-3,3)\)&\(-7\)\\
+\bottomrule
+\end{tabular}
+\caption{Functionals annihilating all one-box images of size \(s-1\).}
+\label{tab:dual}
+\end{table}
+
+If \(l\ge7\), the first six rows suffice. For \(3\le k\le l\le6\),
+crossing out the covered values of \(2\le s\le\min(7,k+l-1)\)
+leaves precisely the nine rows of Table~\ref{tab:minors}.
+
+\subsection{Two coordinates suffice for each remaining test}
+We give explicit minors so the characteristic calculation can be
+checked without constructing the full exterior matrices.
+For an ordered list \(I=(i_1,\ldots,i_k)\) of nonnegative integers set
+\[
+ \V_m(I)=m!\,\frac{\prod_{u<v}(i_v-i_u)}{\prod_{u=1}^k i_u!}.
+\]
+Let \(I[r+d]\) replace the entry \(r\) by \(r+d\) in its original
+position, with no sorting. For an increasing \(I\) of degree \(W-s\),
+the two coordinates in \eqref{eq:columns}, in the original basis, are
+\begin{equation}\label{eq:minor}
+ x_I=\V_{W-s}(I),\qquad
+ y_I=\sum_{\substack{r\in I\\r\ge n-d}}\V_{W+1}(I[r+d]),
+ \qquad d=s+1 .
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:minor}]
+Calculate over the rationals with \(\epsilon^2=0\).
+The exponential of \(J+\epsilon L_d\) is a finite sum, since a path
+can wrap at most once. Its entry in row \(r\), column \(j\), is
+\[
+ \frac{\ind_{r\ge j}}{(r-j)!}
+ +\epsilon\,\frac{\ind_{r\ge n-d}}{(r-j+d)!},
+\]
+where \(1/(m!)\) denotes zero for \(m<0\). The second path goes
+to \(n-1\), wraps to \(n-d\) and ends at \(r\).
+The multiplicative exterior power of this exponential equals
+\(\exp(A+\epsilon\rho(L_d))\), by exponentiating the commuting
+position operators on the tensor space. Take its minor with rows \(I\)
+and columns \(0,\ldots,k-1\). Constant terms have path length
+\(W-s\) and first-order terms have length \(W-s+d=W+1\).
+Multiplying by the respective factorials gives \(x_I,y_I\).
+For the linear term choose exactly one row to replace. In either
+determinant, multiplication by the factorial of each row index turns
+the columns into monic falling factorials, yielding \eqref{eq:minor}.
+These integer matrix entries can now be reduced modulo \(q\).
+The order matters. A replaced index can reach 11 at \((k,l,s)=(3,3,5)\)
+even when \(q=11\), so individual denominators need not be units.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ccc rr r r@{}}
+\toprule
+\((k,l,s)\)&\(I\)&\(J\)&\((x_I,y_I)\)&\((x_J,y_J)\)&
+\(\Delta_{IJ}\)&\(R\)\\
+\midrule
+\(3,3,4\)&125&035&\((6,0)\)&\((5,-55)\)&\(-330\)&11\\
+\(3,3,5\)&034&025&\((2,170)\)&\((3,171)\)&\(-168\)&1\\
+\(3,4,5\)&136&046&\((35,1001)\)&\((14,-364)\)&\(-26754\)&1\\
+\(3,4,6\)&234&126&\((5,1079)\)&\((10,2354)\)&980&1\\
+\(3,5,7\)&245&236&\((42,35700)\)&\((56,49232)\)&68544&17\\
+\(3,6,7\)&248&158&\((990,947682)\)&\((693,659889)\)&\(-3453516\)&1\\
+\(4,4,5\)&1457&1367&\((1188,141984)\)&\((1320,138720)\)&\(-22619520\)&1\\
+\(4,4,6\)&0457&0367&\((210,60452)\)&\((252,75208)\)&559776&1\\
+\(4,4,7\)&1257&0267&\((216,-421056)\)&\((84,-172992)\)&\(-1997568\)&1\\
+\bottomrule
+\end{tabular}
+\caption{One minor \(\Delta_{IJ}=x_I y_J-y_I x_J\) per residual case.
+\(R\) is its absolute value after removing all prime factors at most
+\(W+1\), with multiplicities. Digits in \(I,J\) are individual indices.}
+\label{tab:minors}
+\end{table}
+
+In row 1 of Table~\ref{tab:minors}, \(I=125\) and \(d=5\). The three
+row replacements give \(252-288+36=0\).
+In every row one can check \(R\mid\Delta_{IJ}\) and
+\(\lvert\Delta_{IJ}\rvert\mid ((W+1)!)^3 R\) directly.
+The first minor vanishes in the permissible characteristic \(11\)
+and the fifth in characteristic \(17\). All other entries in the last
+column are 1. Lemmas~\ref{lem:recover} and \ref{lem:detect} now give
+the progression conclusion except at \((q,k,l)=(11,3,3),(17,3,5)\).
+We deal with those entire parameter triples directly.
+
+\subsection{Two finite classifications}\label{sec:finite}
+For convenience write
+\[
+ E_{11}=\{0,1,2,4,5,7\}=2B_{11}+5,\qquad
+ E_{17}=\{0,1,2,4,10,12,13,14\}=3B_{17}+7 .
+\]
+In each case \(W+1=q-1\). A triple sumset of this size misses one
+residue \(c\). Translation by \(-c/3\) makes the missing residue zero.
+Conversely, the product of the linear factors at the distinct sums
+annihilates the diagonalizable operator \(Z\). Lemma~\ref{lem:bound}
+therefore gives at least \(q-1\) sums, so missing zero forces equality.
+For each \(q\) the sets missing zero are precisely the dilates of
+\(C_n=\{2i-(n-1):0\le i<n\}\) and of \(B_q\). The following complete
+Python calculation checks this assertion. It tests each \(n\)-subset
+once and considers every triple of distinct elements.
+\begin{small}
+\begin{verbatim}
+from itertools import combinations as choose
+for q, n in [(11, 6), (17, 8)]:
+    B = {x*x % q for x in range(1, q)}
+    if q == 11:
+        B.add(0)
+    C = {2*i - (n-1) for i in range(n)}
+    def dilates(S):
+        return {tuple(sorted(a*x % q for x in S)) for a in range(1, q)}
+    T = {X for X in choose(range(q), n)
+         if all(sum(U) % q for U in choose(X, 3))}
+    assert T == dilates(B) | dilates(C)
+    assert dilates(B).isdisjoint(dilates(C))
+\end{verbatim}
+\end{small}
+Translation gives the counts below.
+\[
+\begin{array}{ccrrrrr}
+\toprule
+q&n&\text{all sets}&\text{missing zero}&
+\text{progressions}&\text{other extremizers}&\text{total equality}\\
+\midrule
+11&6&462&5+2&55&22&77\\
+17&8&24310&8+2&136&34&170\\
+\bottomrule
+\end{array}
+\]
+Each translate of a normalized set has a different missing sum, and
+the missing sum determines the normalizing translation. The second
+row is also the classification of \cite{Rom}. This proves
+Theorem~\ref{thm:main} for groups of prime order.

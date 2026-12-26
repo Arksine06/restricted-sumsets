@@ -1,0 +1,14 @@
+/.lake/
+/.cache/
+__pycache__/
+*.pyc
+*.olean*
+*.ilean
+*.trace
+*.export
+paper/*.pdf
+paper/*.aux
+paper/*.log
+paper/*.out
+.DS_Store
+Thumbs.db

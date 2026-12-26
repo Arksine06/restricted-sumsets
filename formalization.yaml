@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: Equality in the restricted sumset bound below the least prime divisor
+  description: >-
+    Let X have n elements in a finite abelian group. Let p be the least prime
+    divisor of the group order. Write T = h(n-h)+1. If T < p and 2 ≤ h ≤ n-2, the sums of h
+    distinct elements have exactly T values precisely for progressions, the
+    four-point parallelograms when h = 2, and two exceptional families.
+    At p = 11 the model is zero together with the nonzero squares, with n = 6
+    and h = 3. At p = 17 it is the set of nonzero squares, with n = 8 and
+    h = 3 or 5. Each model is embedded additively and translated.
+    We prove the strict-range lower bound and classification, count the
+    equality sets, and classify and count maximum sets in the prime field
+    avoiding zero as a restricted h-sum for every positive factorization
+    p-2 = ht.
+  authors: ["Arksine06"]
+  responsible_maintainers: ["Arksine06"]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: ["11B13", "11B75"]
+
+sources:
+  - title: Equality in the restricted sumset bound below the least prime divisor
+    type: preprint
+    location: "output/pdf/restricted-sumsets.pdf in the submitted revision"
+    relationship: formalizes
+    license: Apache-2.0
+    note: >-
+      The paper and Lean proofs were developed within the same project from
+      an earlier proof draft. The paper is an AI-generated preprint without
+      a named human paper author. See Theorem 1.1, Corollaries 1.2, 7.1
+      and 8.1 and Proposition 5.1.
+  - title: "Open problems about sumsets in finite abelian groups: minimum sizes and critical numbers"
+    authors: ["Béla Bajnok"]
+    id: "arXiv:1512.03038"
+    location: "https://arxiv.org/pdf/1512.03038#page=6"
+    type: article
+    relationship: background
+    note: "Conjecture 7. We classify equality in its strict nonsaturated range with the missing exceptions included."
+  - title: Disproof of Bajnok's Conjecture 7 on extremizers for restricted sumsets in finite abelian groups
+    authors: ["Ali Romman"]
+    id: "doi:10.5281/zenodo.25175370"
+    location: "https://doi.org/10.5281/zenodo.25175370"
+    type: preprint
+    relationship: background
+    note: >-
+      Both counterexamples and the classification for eight points and three
+      summands modulo 17 are due to Romman. The present argument establishes
+      exhaustiveness across the parameters and the rigidity of embeddings.
+  - title: An inverse theorem for the restricted set addition in Abelian groups
+    authors: ["Gyula Károlyi"]
+    id: "doi:10.1016/j.jalgebra.2005.04.021"
+    type: article
+    relationship: independently-proves
+    note: "The two-summand inverse theorem for finite groups in the strict range is reproved as part of the full classification."
+  - title: The restricted sumsets in finite abelian groups
+    authors: ["Shanshan Du", "Hao Pan"]
+    id: "arXiv:2403.03549"
+    type: preprint
+    relationship: background
+    note: "Our lower bound reproves the strict part of Theorem 1.1."
+  - title: On the exterior algebra method applied to restricted set addition
+    authors: ["Gyula Károlyi", "Roland Paulin"]
+    id: "doi:10.1016/j.ejc.2013.05.022"
+    type: article
+    relationship: background
+    note: "The two-summand approach motivates the recovery argument."
+
+related_formalizations:
+  - id: "https://github.com/aliromman/math/blob/55717f8d356305a295b53262a3c8f899b9cdb30c/conjectures/BajnokRestrictedInverse/Solution.lean"
+    relationship: independent
+    note: >-
+      Romman's Lean proof treats the counterexamples and the eight-element case
+      modulo 17. We checked its scope in the literature comparison. No Lean
+      declarations from that repository are imported or assumed.
+
+status:
+  scope: >-
+    Four claims in Challenge.lean. The lower bound covers 0 ≤ h ≤ n and T < p.
+    The classification and count concern 2 ≤ h ≤ n-2 and T < p. The zero-sum
+    result is for prime fields only. The case T = p, literature comparisons,
+    historical priority and the introductory rectification argument are outside
+    these claims.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["OpenAI GPT (Codex agents)"]
+      tool_setup: >-
+        Multiple agents developed the mathematical arguments, searched and
+        compared literature, wrote the paper, implemented Lean proofs using
+        Mathlib and ran computational checks with Python and Lean.
+      prompting_notes: >-
+        The human lead requested a correctness and priority audit, a polished
+        paper and full formalization, then a public reproducible version with
+        separate statements for verification.
+      cost:
+        wall_time: "Not tracked across all sessions"
+        spend_usd: "Not tracked"
+        hardware: "Local Windows machine for Lean builds and computations"
+  notes: >-
+    Arksine06 is the human project lead and responsible maintainer under
+    a GitHub handle. The project credit refers to setting research and
+    verification goals, directing the work and authorizing publication.
+    Codex agents supplied the mathematical arguments, manuscript, review
+    and formal code. No independent human proof check or human authorship
+    of the mathematical exposition is claimed. Model revisions were not
+    recorded consistently across the research sessions.
+
+fidelity:
+  divergences: >-
+    The comparison states the classification with the actual h rather than
+    an ordered pair of complementary counts. The maximum sets are expressed
+    as the avoiding sets attaining the proved sharp bound. The hypothesis
+    on the least prime divisor rules out the trivial group. Proposition 5.1
+    has a stronger projection clause proved in the library, outside the
+    lower_bound comparison. No mathematical source is used as an axiom.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    Internal AI proof review, comparison of statements with the manuscript,
+    kernel and axiom checks, and separate finite tests. No independent
+    human review or peer review. The cited but unavailable manuscript by
+    Károlyi on tensor spaces and Grassmannians was not assessed for overlap.
+alignment:
+  namespace: RestrictedSumsets
+  statements:
+    - {source: "Strict lower bound in Proposition 5.1 and endpoint cases", lean: RestrictedSumsets.lower_bound, module: Solution, status: proved}
+    - {source: "Corollary 1.2 including Theorem 1.1", lean: RestrictedSumsets.classification, module: Solution, status: proved}
+    - {source: "Corollary 7.1", lean: RestrictedSumsets.count_by_h, module: Solution, status: proved}
+    - {source: "Corollary 8.1", lean: RestrictedSumsets.zero_divisors, module: Solution, status: proved}
+acknowledgements: "Lean, Mathlib, the Palomar starter project and the authors cited in the accompanying article."

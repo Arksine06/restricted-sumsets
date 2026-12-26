@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{162C40}
+\definecolor{teal}{HTML}{125E64}
+\hypersetup{colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal,
+ pdftitle={Equality in the restricted sumset bound below the least prime divisor},
+ pdfsubject={A corrected inverse theorem in finite abelian groups}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rS}[2]{\Sigma_{#1}(#2)}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\makeatletter
+\def\ps@preprint{\def\@oddhead{\small\sffamily\color{teal}ADDITIVE COMBINATORICS\hfill\color{ink}RESTRICTED SUMSETS}
+\def\@oddfoot{\small\sffamily\color{ink}Preprint\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{preprint}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1em}
+\linespread{1.035}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=7000
+\clubpenalty=7000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Equality in the restricted sumset bound\\[4pt]
+below the least prime divisor\par}
+\vspace{9pt}
+{\small\sffamily A corrected inverse theorem for finite abelian groups\par}
+\vspace{5pt}
+{\small 27 December 2026 \quad$\cdot$\quad AI-generated preprint \quad$\cdot$\quad Not peer reviewed\par}
+\end{center}
+\begin{abstract}
+Let \(X\) be an \(n\)-element subset of a finite abelian group \(G\), and
+let \(p\) be the least prime divisor of \(|G|\). Suppose \(3\le h\le n-3\) and
+\(h(n-h)+1<p\). We prove that if the sums of \(h\) distinct elements
+of \(X\) take exactly \(h(n-h)+1\) values, then \(X\) is an arithmetic
+progression or an affine copy of one of Romman's two counterexamples.
+Up to replacing \(h\) by \(n-h\), both exceptions require \(h=3\).
+For \(p=11\) the model consists of zero and the nonzero squares
+modulo \(11\). For \(p=17\) it consists of the nonzero squares
+modulo \(17\). Each model can occur in any coset of any subgroup
+of order \(p\). We prove exhaustiveness by
+separating two coefficient vectors on exterior powers and using the
+Frobenius map to rule out collisions in prime quotients. We also count
+all equality sets. For every factorization \(p-2=ht\) into positive
+integers, we classify and count the largest subsets of \(\F_p\)
+avoiding a zero sum of \(h\) distinct elements. The Lean formalization
+covers both counts and the classification, including the two-summand case.
+\end{abstract}
+
+\section{The inverse problem}
+Write \(\rS hX=\{\sum_{x\in I}x:I\subseteq X,\ |I|=h\}\).
+Throughout, \(G\) is a nontrivial finite abelian group written additively,
+\(X\subseteq G\), \(0\le h\le |X|\), and \(p=p(G)\) is the least prime divisor of \(|G|\).
+Set
+\[
+ n=|X|,\qquad k=\min(h,n-h),\qquad l=n-k,\qquad W=kl .
+\]
+The Dias da Silva--Hamidoune bound in prime order \cite{DH} and its
+extension by Du and Pan \cite{DP} give
+\(\lvert\rS hX\rvert\ge\min(p,W+1)\).
+By summing the complementary elements we have
+\(\rS{n-h}X=\sum_{x\in X}x-\rS hX\).
+We may therefore study \(k\) summands throughout.
+
+For \(r\) an odd prime, let \(Q_r\) be the nonzero squares in
+\(\F_r\). Put \(B_{11}=\{0\}\cup Q_{11}\) and \(B_{17}=Q_{17}\).
+For a scalar \(a\) and a set \(S\subseteq\F_r\), write
+\(aS=\{as:s\in S\}\). An affine copy of \(B_r\) in \(G\) is a set \(a+\iota(B_r)\) for
+an injective homomorphism \(\iota:(\F_r,+)\to G\).
+
+\begin{theorem}\label{thm:main}
+Suppose \(3\le k\le l\) and \(p>W+1\). Then
+\(\lvert\rS hX\rvert=W+1\) if and only if one of the following holds.
+\begin{enumerate}
+\item \(X=\{a+id:0\le i<n\}\) for some \(a,d\in G\), \(d\ne0\).
+\item \((p,k,l)=(11,3,3)\) and \(X\) is an affine copy of \(B_{11}\).
+\item \((p,k,l)=(17,3,5)\) and \(X\) is an affine copy of \(B_{17}\).
+\end{enumerate}
+\end{theorem}
+
+In particular, there are no exceptions for \(4\le h\le n-4\).
+The last case of the theorem allows \(h=3\) and \(h=5\).
+In both exceptional cases \(W+1=p-1\). Thus requiring \(p>W+2\)
+removes both exceptions. The hypothesis \(p>W+1\) is strict.
+The boundary \(p=W+1\) is the separate problem D.85 in \cite{Menu}.
+
+\begin{cor}[Corrected form of Bajnok's Conjecture 7]\label{cor:full}
+Suppose \(2\le h\le n-2\) and \(p>h(n-h)+1\). Then
+\(\lvert\rS hX\rvert=h(n-h)+1\) if and only if \(X\) satisfies
+one of the three alternatives in Theorem~\ref{thm:main} or
+\[
+  n=4,\qquad h=2,\qquad X=\{a,a+u,a+v,a+u+v\}
+  \quad(a,u,v\in G).
+\]
+\end{cor}
+
+\paragraph{Prior work.}
+Bajnok's Conjecture 7 \cite[p.~6 of the preprint]{Baj} predicts just
+progressions in the range of Theorem~\ref{thm:main}. See also
+Conjecture D.82 and Problem D.84 of \cite{Menu}. For \(k=2\), K\'arolyi
+\cite[Theorems 7 and 8]{Kar} proved the progression conclusion for
+\(n\ge5\). For \(n=4\) equality means that two disjoint pairs have
+equal sums, which gives the familiar parallelogram.
+Appendix~\ref{sec:pairs} gives a proof of these known cases within
+the same argument.
+
+Romman \cite{Rom} disproved the conjecture with the two sets above
+and classified all eight-element extremizers for three summands in
+\(\F_{17}\). Xiao and Li \cite[Examples 2.5 and 3.7]{XL} studied zero
+sums of distinct squares at these primes. Zhang and Yang
+\cite[Tables 1 and 2]{ZY} list the six-element set \(B_{11}\)
+and its triple sums.
+Our question is whether any other parameters or embeddings occur.
+Cavalcante \cite{Cav} studies the complementary strict range
+\(n\le p<W+1\).
+
+\paragraph{Why the threshold matters.}
+For fixed \(k\ge3\), several classical results already give the
+progression conclusion for \(p>C(k)n\). Suppose
+\(\lvert\rS kX\rvert=W+1\) and fix \(k-2\) points.
+Pair sums of distinct remaining points translate into \(\rS kX\).
+Counting pairs meeting the fixed set and diagonal pairs separately
+gives
+\[
+ |X+X|\le W+1+(k-2)n+n<(2k-1)n .
+\]
+By Green and Ruzsa \cite[Theorem 1.1]{GR}, \(X\) lies in a coset
+progression of rank \(O_k(1)\) and size \(O_k(n)\).
+After translation we can symmetrize each coordinate interval,
+increasing the size by at most a factor of two per coordinate.
+Tao and Vu \cite[Corollary 1.18]{TV} then give a containing symmetric
+\(k\)-proper coset progression of size at most \(C(k)n\).
+If \(p>C(k)n\), its subgroup part is trivial. Uniqueness of the
+coordinates in the \(k\)-fold dilate allows us to encode the coordinates
+as integers in a sufficiently large base, preserving in both directions
+all equalities of sums of the same length at most \(k\).
+Nathanson's integer theorem \cite[Theorem 2]{Nat} gives a progression,
+and the two-term relations between consecutive triples pull back to \(G\).
+This argument does not give the required constant.
+Theorem~\ref{thm:main} reaches the exact threshold \(p=k(n-k)+2\)
+at which both exceptional patterns occur.
+
+\paragraph{Method.}
+We use the idea of recovering a set from its first two symmetric
+coefficients, as in K\'arolyi \cite{Kar} and the exterior-algebra
+approach of Paulin \cite[Section 6.2]{Pau} and K\'arolyi and Paulin
+\cite[Section 3]{KP} for two summands. In higher exterior degree,
+recovery requires a uniform rank calculation. We reduce it to detecting
+a signed sum of hooks modulo a one-box raising operator.
+A translation-invariant polynomial supplies a functional for every
+large degree. Nine small calculations reduce the remaining rank
+question to precisely the two primes in the theorem.
+To pass to \(G\) we use the same graded operator with repeated roots.
+Equality forces its Frobenius power to have a polynomial expression
+of degree at most \(W\). Three matrix entries, together with a
+lowering operator, force this expression to have degree at most one.
+The resulting projection is injective even on the set of sums.
+
+\paragraph{Scope of the literature comparison.}
+K\'arolyi's manuscript \emph{Structural results for set addition via
+derivations on tensor spaces and Grassmannians} is listed as
+reference 18 in \cite{KP} and reference 8 in \cite[pp.~80--81]{Lie}.
+We have been unable to obtain it for comparison. Our contribution
+here is a proof of exhaustiveness in the strict range, including
+rigidity of the lifts to general groups.
+
+\input{field}
+\input{certificates}
+\input{groups}
+\input{counting}
+\input{zeros}
+\appendix
+\input{pairs}
+\input{endmatter}
+\end{document}

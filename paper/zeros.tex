@@ -1,0 +1,56 @@
+\section{Maximum sets avoiding a zero sum}\label{sec:zeros}
+Bajnok and Edwards \cite[Theorem 1]{BE} give
+\(h+\lfloor(p-2)/h\rfloor\) as the maximum size of a subset of
+\(\F_p\) with no zero sum of \(h\) distinct members, for \(1\le h<p\).
+When the division is exact, the inverse theorem determines all the
+maximizers. We prove maximality using only the strict range.
+
+\begin{cor}\label{cor:zero}
+Suppose \(p\) is prime and \(p-2=ht\) with \(h,t\) positive integers.
+Put \(n=h+t\) and \(k=\min(h,t)\). The maximum size of a set
+\(X\subseteq\F_p\) with \(0\notin\rS hX\) is \(n\).
+If \(k=1\), the unique maximum set is \(\F_p^\times\).
+Otherwise all maximum sets are the centered progressions
+\[
+   \{(i-(n-1)/2)d:0\le i<n\},\qquad d\in\F_p^\times,
+\]
+together with the nonzero dilates of \(B_p\) for
+\((p,h)=(11,3),(17,3),(17,5)\). There are \((p-1)/2\)
+distinct centered progressions and, in the three indicated cases,
+two further sets.
+\end{cor}
+
+\begin{proof}
+We first classify avoiding sets of size \(n\), beginning with \(h\le t\).
+If \(h=1\), the unique set of this size omitting zero is
+\(\F_p^\times\), whose elements sum to zero. Otherwise \(h\ge3\),
+since \(p-2\) is odd. We have \(W+1=p-1\), so avoiding zero forces
+equality by Proposition~\ref{prop:projection}. Apply Theorem~\ref{thm:main}.
+The restricted sumset of a progression centered at \(c\) is symmetric
+about \(hc\). Its unique missing value must be fixed by that reflection.
+The missing value is therefore \(hc\), which is zero precisely for
+\(c=0\). Opposite steps give the same centered progression, and the
+argument of Corollary~\ref{cor:count} excludes any other repetitions.
+
+For an exceptional pattern the missing value is already zero, so
+\(aB_p+b\) with \(a\ne0\) avoids zero exactly when \(hb=0\), or
+equivalently \(b=0\). Dilations give two sets, according as \(a\)
+is a square or a nonsquare. Neither is a progression. All sets listed
+so far have total sum zero.
+
+Now let \(t<h\) and write \(S=\sum_{x\in X}x\). If \(X\) avoids zero
+for \(h\) summands, it avoids \(S\) for \(t\) summands. Thus \(X-b\)
+with \(b=S/t\) avoids zero for \(t\) summands. By the preceding case
+its total is zero, so \(0=S-(h+t)b=-hb\). Hence \(b=0\).
+Conversely every set on the list for \(t\) summands has total zero,
+so complementation gives the required avoidance for \(h\) summands.
+
+If a larger avoiding set existed, choose \(n+1\) of its elements.
+Deleting any one of them would leave a set on the list, of sum zero.
+Each deleted element would then equal the sum of all \(n+1\) elements,
+contradicting distinctness.
+\end{proof}
+
+In particular, for \(p\ge11\), \(p\equiv2\pmod3\), the largest sets
+avoiding a three-term zero sum have size \((p+7)/3\). Centered
+progressions exhaust them for every such \(p>17\).

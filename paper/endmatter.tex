@@ -1,0 +1,83 @@
+\section*{Verification and provenance}
+The Lean development proves Theorem~\ref{thm:main},
+Corollaries~\ref{cor:full}, \ref{cor:count} and~\ref{cor:zero}, and
+the strict-range lower bound. The accompanying guide links each result to
+its formal statement. The axiom dependencies of these results are
+limited to propositional extensionality, choice and quotient soundness.
+
+Lean uses weighted coefficient arrays for the polynomials in
+Section~\ref{sec:rank}. For Lemma~\ref{lem:multiplicity} it shows that
+\(f\) divides the polynomial with one factor for each member of \(Y\)
+at its projected value. Equality of degrees then identifies the two.
+Lean verifies Table~\ref{tab:dual} and computes the entries of
+Table~\ref{tab:minors} by iterating the shift and its first variation.
+Python independently checks the determinants using rational arithmetic
+and \eqref{eq:minor}. Both check the exceptional families. The formal
+proofs exclude the introductory comparison by rectification and make
+no claim about priority.
+
+OpenAI Codex agents developed the arguments, searched the literature,
+wrote the manuscript and verification code, formalized the results in
+Lean and conducted the internal checks. The human project lead set
+the research goals and requested verification. No human authorship or
+independent human verification of the mathematics is claimed.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{Baj} B.~Bajnok,
+Open problems about sumsets in finite abelian groups: minimum sizes and
+critical numbers, in \emph{Combinatorial and Additive Number Theory II}
+(2017), 9--23. \ax{1512.03038}.
+\bibitem{Menu} B.~Bajnok,
+\emph{Additive Combinatorics: A Menu of Research Problems},
+Section D.3. \ax{1705.07444}.
+\bibitem{BE} B.~Bajnok and S.~Edwards,
+On two questions about restricted sumsets in finite abelian groups,
+\emph{Australas. J. Combin.} \textbf{68} (2017), 229--244.
+\ax{1607.05718}.
+\bibitem{Cav} C.~de Souza Cavalcante,
+On Bajnok's conjecture: an inverse theorem at the prime threshold for
+restricted sumsets in finite abelian groups, preprint (2026).
+\doi{10.5281/zenodo.21724408}.
+\bibitem{DH} J.~A.~Dias da Silva and Y.~O.~Hamidoune,
+Cyclic spaces for Grassmann derivatives and additive theory,
+\emph{Bull. London Math. Soc.} \textbf{26} (1994), 140--146.
+\doi{10.1112/blms/26.2.140}.
+\bibitem{DP} S.~Du and H.~Pan, The restricted sumsets in finite abelian groups.
+\ax{2403.03549}.
+\bibitem{GR} B.~Green and I.~Z.~Ruzsa,
+Freiman's theorem in an arbitrary abelian group,
+\emph{J. Lond. Math. Soc.} (2) \textbf{75} (2007), 163--175.
+\ax{math/0505198}.
+\bibitem{Kar} G.~K\'arolyi,
+An inverse theorem for the restricted set addition in Abelian groups,
+\emph{J. Algebra} \textbf{290} (2005), 557--593.
+\doi{10.1016/j.jalgebra.2005.04.021}.
+\bibitem{Lie} G.~K\'arolyi, A Lie algebra approach to difference sets:
+homage to Yahya Ould Hamidoune,
+\emph{Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math.}
+\textbf{57} (2014), see pp.~80--81.
+\bibitem{KP} G.~K\'arolyi and R.~Paulin,
+On the exterior algebra method applied to restricted set addition,
+\emph{European J. Combin.} \textbf{34} (2013), 1383--1389.
+\doi{10.1016/j.ejc.2013.05.022}.
+\bibitem{Nat} M.~B.~Nathanson, Inverse theorems for subset sums,
+\emph{Trans. Amer. Math. Soc.} \textbf{347} (1995), 1409--1418.
+\bibitem{Pau} R.~Paulin, \emph{Exterior Algebra Methods in Additive
+Combinatorics}, B.Sc. thesis, E\"otv\"os Lor\'and University (2009).
+\bibitem{Rom} A.~Romman,
+Disproof of Bajnok's Conjecture 7 on extremizers for restricted sumsets
+in finite abelian groups, preprint (2026).
+\doi{10.5281/zenodo.25175370}.
+\bibitem{TV} T.~Tao and V.~Vu,
+John-type theorems for generalized arithmetic progressions and iterated
+sumsets, \emph{Adv. Math.} \textbf{219} (2008), 428--449.
+\ax{math/0701005}.
+\bibitem{XL} W.~Xiao and A.~Li,
+Counting certain quadratic partitions of zero modulo a prime number,
+\emph{Open Math.} \textbf{19} (2021), 198--211. \doi{10.1515/math-2021-0032}.
+\bibitem{ZY} Y.~Zhang and Y.~Yang,
+The least non-partitionable zero-sum subset for zero-sum triples in
+finite abelian groups. \ax{2606.13764}.
+\end{thebibliography}

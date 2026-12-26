@@ -1,0 +1,89 @@
+\section{Two summands}\label{sec:pairs}
+We finish the proof of Corollary~\ref{cor:full} by deriving the known
+two-summand case \cite{Kar} with the same operators. First suppose
+\(n\ge5\), \(k=2\), \(W=2(n-2)\) and \(q>W+1\) prime. Since \(q\)
+is odd, \(2n-2<q\).
+
+\begin{lemma}\label{lem:pairs}
+The two columns in \eqref{eq:columns} are independent for
+\(3\le d\le n\) when \(k=2\) and \(n\ge5\).
+\end{lemma}
+\begin{proof}
+Put \(s=d-1\) and \(H_m(i,j)=m!(j-i)/(i!j!)\).
+The proof of \eqref{eq:minor} works unchanged for \(k=2\).
+Use oriented coordinates, reversing the sign if \(i,j\) are reversed
+and taking the value zero if they coincide. For \(0\le i,j<n\) and
+\(i+j+d=2n-2\), formula~\eqref{eq:minor} becomes
+\[
+ x_{ij}=H_{W-s}(i,j),\qquad
+ y_{ij}=H_{W+1}(i+d,j)+H_{W+1}(i,j+d).
+\]
+Indeed if \(i<n-d\), the index constraint forces \(i+d=j=n-1\),
+so the omitted term is zero. The other omission works the same way.
+All factorial arguments are at most \(2n-2\).
+
+Suppose \(\alpha x+\beta y=0\). Take \(i=n-1-d+u,\ j=n-1-u\),
+and set
+\[
+ A_u=\frac{(n-1-u)!}{(n-1+d-u)!},\quad
+ B_u=\frac{(n-1-d+u)!}{(n-1+u)!},\quad
+ T=2(W+1)!\beta,\quad C=-(W-s)!\alpha.
+\]
+After multiplication by \(i!j!\), the coordinate equation reads
+\begin{equation}\label{eq:pairrow}
+ (d-u)T A_u-uT B_u-(d-2u)C=0 .
+\end{equation}
+We use
+\[
+ \frac{A_{u+1}}{A_u}=\frac{n-1+d-u}{n-1-u},\qquad
+ \frac{B_{u+1}}{B_u}=\frac{n-d+u}{n+u}.
+\]
+
+\begin{samepage}
+If \(d<n\), take \(u=0,1,2\) and put \(U=TA_0,\ V=TB_1\).
+The first row gives \(C=U\). Clearing denominators in the next
+two rows gives
+\begin{align*}
+ E_1&=[n-1+d(d-1)]U-(n-1)V=0,\\
+ E_2&=\big[(d-2)(n+d-1)(n+d-2)(n+1)\\
+    &\hspace{2.4em}-(d-4)(n-1)(n-2)(n+1)\big]U\\
+    &\quad-2(n-d+1)(n-1)(n-2)V=0 .
+\end{align*}
+But
+\[
+ E_2-2(n-d+1)(n-2)E_1=3d(d-2)(d+1)(n-1)U,
+\]
+so \(U=0\).
+\end{samepage}
+
+If \(d=n\), take \(u=1,2,3\) and put \(U=TA_1,\ V=TB_1\).
+The matrix of \eqref{eq:pairrow} in \(U,V,C\) is
+\[
+ \begin{pmatrix}
+ n-1&-1&2-n\\
+ 2(n-1)&-2/(n+1)&4-n\\
+ (2n-2)(2n-3)/(n-2)&-6/((n+1)(n+2))&6-n
+ \end{pmatrix}.
+\]
+Its determinant is \(2n^2(n-4)(n-1)/((n-2)(n+2))\ne0\).
+The elimination requires no independence of the auxiliary quantities
+\(U,V\). Reversed and diagonal coordinates give valid equations in
+both cases. For instance,
+when \(n=d=6\) the third row just expresses an identity between
+\(TA_1\) and \(TB_1\). In both cases \(T=C=0\), hence
+\(\alpha=\beta=0\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:full}]
+Only \(k=2\) remains after Theorem~\ref{thm:main}.
+For \(n\ge5\), Lemmas~\ref{lem:recover} and \ref{lem:pairs} give
+the progression conclusion in prime order. Proposition~\ref{prop:projection}
+and the progression argument in Section~\ref{sec:lift} lift it to \(G\).
+Conversely every progression gives equality.
+
+For \(n=4\) the six pairs give exactly five sums if and only if two
+pairs have the same sum. Indeed, pairs with equal sum must be disjoint,
+and two different equalities between opposite pairs would imply
+\(2x=2y\) for different elements \(x,y\), impossible since \(p>5\).
+One such equality is equivalent to the parallelogram description.
+\end{proof}

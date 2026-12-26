@@ -1,0 +1,175 @@
+\section{Two columns determine the roots}\label{sec:field}
+Fix a prime \(q>W+1\), and work over an algebraic closure \(K\) of
+\(\F_q\). Recall that \(n=k+l\), \(2\le k\le l\). For an endomorphism
+\(M\) of an \(n\)-dimensional space \(V\), let \(\rho(M)\) act on
+\(\bigwedge^k V\) by applying \(M\) to one factor at a time and summing.
+Actions on distinct tensor positions commute, so
+\[
+ [\rho(M),\rho(N)]=\rho([M,N]),\qquad [M,N]=MN-NM .
+\]
+In particular this action differs from the multiplicative exterior
+power of a matrix.
+
+\subsection{The degree filtration}
+Given a monic polynomial
+\(P(z)=z^n-\sum_{d=1}^n c_d z^{n-d}\), use the basis
+\(e_i=z^i\), \(0\le i<n\), of \(K[z]/(P)\).
+Write \(E_{ij}e_r=\ind_{j=r}e_i\), let \(Je_i=e_{i+1}\) with an
+out-of-range vector interpreted as zero, and put
+\[
+ L_d=E_{n-d,n-1},\qquad M=J+\sum_{d=1}^n c_d L_d,\qquad
+ A=\rho(J),\qquad Z=\rho(M).
+\]
+Thus \(M\) is multiplication by \(z\). Grade the ordered wedge
+\(e_I=e_{i_1}\wedge\cdots\wedge e_{i_k}\), \(i_1<\dots<i_k\),
+by \(\sum i_j-\binom k2\). The lowest vector \(v=e_{(0,\dots,k-1)}\)
+has degree 0 and the highest \(e_{(l,\dots,l+k-1)}\) has degree \(W\).
+The degree shifts of \(A,\rho(L_d)\) are \(1,1-d\), respectively.
+
+Let \(Fe_i=i(n-i)e_{i-1}\), \(B=\rho(F)\), \(H=[A,B]\).
+The diagonal entries of \([J,F]\) are \(2i-n+1\), whence \(H\)
+acts in degree \(j\) by \(2j-W\). Since \(Bv=0\), commuting \(B\)
+past \(A\) gives
+\begin{equation}\label{eq:string}
+ BA^jv=j(W-j+1)A^{j-1}v \qquad (1\le j\le W).
+\end{equation}
+All these coefficients are nonzero. Consequently \(A^jv\ne0\)
+for \(0\le j\le W\). It is the leading component of \(Z^jv\).
+This proves the following fact even when \(P\) has multiple roots.
+
+\begin{lemma}\label{lem:bound}
+Every nonzero polynomial annihilating \(Z\) has degree at least \(W+1\).
+\end{lemma}
+
+When \(P\) has distinct roots \(X\), \(M\) is diagonalizable and
+\(Z\) has an eigenbasis indexed by \(k\)-subsets of \(X\). Its distinct
+eigenvalues are exactly \(\rS kX\). If there are \(W+1\) of them, the
+polynomial
+\[
+ f(z)=\prod_{u\in\rS kX}(z-u)
+     =z^{W+1}+\sum_{d=1}^{W+1} b_d z^{W+1-d}
+\]
+annihilates \(Z\).
+
+\subsection{Recovery by comparison}
+Define a linear map on endomorphisms of \(V\) by
+\[
+ \cD(N)=\sum_{j=0}^{W} A^j\rho(N) A^{W-j}v .
+\]
+In the degree \(W+1-d\) part of \(f(Z)v=0\), for \(1\le d\le n\),
+the terms involving new coefficients are precisely
+\begin{equation}\label{eq:columns}
+ b_d A^{W+1-d}v+c_d\cD(L_d).
+\end{equation}
+Indeed put \(b_0=1\). In \(b_r Z^{W+1-r}v\) a word with replacements
+\(L_{i_1},\ldots,L_{i_t}\) loses degree \(r+\sum i_j\) from \(W+1\).
+If the loss is \(d\), an index \(d\) can occur only by itself.
+Summing over all positions of the one replacement gives the second
+column without commuting any of the letters.
+
+\begin{lemma}\label{lem:recover}
+Suppose \(A^{W+1-d}v\) and \(\cD(L_d)\) are independent for
+\(3\le d\le n\). If \(X\subseteq\F_q\) has size \(n\) and
+\(\lvert\rS kX\rvert=W+1\), then \(X\) is an arithmetic progression.
+\end{lemma}
+\begin{proof}
+Use \(P(z)=\prod_{x\in X}(z-x)\). In \(K\), let
+\[
+ \mu=\frac1n\sum_{x\in X}x,\qquad
+ \delta^2=\frac{12}{n(n^2-1)}\sum_{x\in X}(x-\mu)^2 .
+\]
+Here \(W+1-n=(k-1)(l-1)\), so \(q>n+1\). The \(n\) model roots
+\(\mu+(i-(n-1)/2)\delta\), \(0\le i<n\), have the same first and
+second power sums as \(X\), by summing the first two powers of \(i\).
+Thus their polynomial has the same \(c_1,c_2\).
+
+For the model use the monic polynomial with the \(W+1\) roots
+\(k\mu+(j-W/2)\delta\), \(0\le j\le W\), counted with multiplicity.
+If \(\delta\ne0\) these are exactly the restricted sums. In fact the
+tuple \((0,\ldots,k-1)\) can be moved to \((l,\ldots,l+k-1)\),
+one step at a time from the rightmost entry to the leftmost. This
+attains every integer index sum between the extremes. If \(\delta=0\),
+the basis \((z-\mu)^i\) gives the model operator \(k\mu I+A\),
+annihilated by \((z-k\mu)^{W+1}\). Thus both models give an
+annihilator of the required degree.
+
+At \(d=1,2\), comparison determines \(b_d\) since the first column
+is nonzero. At each subsequent \(d\le n\), the terms of smaller index
+agree, and independence in \eqref{eq:columns} forces both new
+coefficients to agree. The two root polynomials coincide. Distinctness
+now rules out \(\delta=0\), and the difference of consecutive roots
+belongs to \(\F_q\).
+\end{proof}
+
+\section{Detecting the second column}\label{sec:detect}
+Assume \(3\le k\le l\) in this section and the next.
+Set \(s=d-1\), so \(2\le s\le n-1\). Write \(w=A^Wv\) and
+\(U=\rho(F^s)\). In particular \(U\) moves a single index by \(s\)
+steps. Taking the \(s\)-th power of \(B\) would give a different
+operator.
+
+\begin{lemma}\label{lem:detect}
+If a linear functional \(D\) on the exterior space satisfies \(DB=0\)
+and \(D(Uw)\ne0\), then the columns in \eqref{eq:columns} are independent.
+\end{lemma}
+\begin{proof}
+First, for every \(N\),
+\[
+ \cD([J,N])=[A^{W+1},\rho(N)]v=0 .
+\]
+Indeed the sum telescopes and \(A^{W+1}=0\).
+Since \([J,E_{i-s,i+1}]=E_{i+1-s,i+1}-E_{i-s,i}\)
+for \(s\le i\le n-2\), the matrix units on the \(s\)-th upper
+diagonal all have the same image under \(\cD\).
+Thus \(\cD(F^s)\) is a scalar multiple of \(\cD(L_d)\).
+
+Here is a useful telescoping calculation. Set
+\(t_j=D(A^j U A^{W-j}v)\) for \(0\le j\le W\) and \(t_{W+1}=0\).
+We have \(BU=UB\), \([H,U]=-2sU\), and \([H,A]=2A\). Expand
+\(D(A^{j+1}BUA^{W-j}v)\) in two ways. Moving \(B\) to the right
+and using \eqref{eq:string} gives \((W-j)(j+1)t_{j+1}\), also at
+\(j=W\) by \(Bv=0\). Moving it to the left uses
+\[
+ A^{j+1}B=BA^{j+1}+(j+1)A^j(H+jI).
+\]
+The argument of \(H\) has weight \(W-2j-2s\), and \(D\) kills
+the term starting with \(B\). Cancelling \(j+1\) gives
+\((W-j)t_{j+1}=(W-2s-j)t_j\). Consequently
+\begin{align*}
+ (2s+1)D(\cD(F^s))
+ &=\sum_{j=0}^W\big((W+1-j)t_j-(W-j)t_{j+1}\big)\\
+ &=(W+1)D(Uw)\ne0 .
+\end{align*}
+This proves \(D(\cD(L_d))\ne0\) without any prior division by
+\(2s+1\). On the other hand \(A^{W-s}v\) is a nonzero vector in
+\(\im B\), by \eqref{eq:string} with \(j=W-s+1\).
+\end{proof}
+
+If \(2s+1=0\) in \(K\), the displayed identity shows that no
+functional meeting the criterion can exist. The direct minors in
+Section~\ref{sec:rank} bypass the criterion in the remaining cases.
+
+\subsection{Restriction to a smaller rectangle}
+Use the reversed basis \(b_j=F^je_{n-1}\) of \(V\), \(0\le j<n\).
+The nonzero factors \(i(n-i)\) make this a basis. In it \(B\) increases
+one wedge index by one and sums all legal results, while \(w\) is a
+nonzero multiple of \(b_0\wedge\cdots\wedge b_{k-1}\).
+Call the sum of the new indices minus \(\binom k2\) the deficit.
+An increasing tuple corresponds to the partition obtained by
+reversing the list \(i_j-(j-1)\). These are precisely the partitions
+inside a \(k\) by \(l\) rectangle. Deficit is size, and \(B\) adds one
+box in all possible ways.
+
+In these coordinates \(Uw\) is a nonzero scalar times the vector
+\begin{equation}\label{eq:hook}
+ P_s=\sum_{0\le j<s}(-1)^j [(s-j,1^j)],
+\end{equation}
+where terms outside the rectangle are omitted.
+Moving the index \(k-1-j\) by \(s\) must take it past the last \(j\)
+indices to avoid a collision. Reordering gives the sign in
+\eqref{eq:hook}. For \(a\le k\) and \(b\le l\), discard the partitions
+outside the \(a\) by \(b\) rectangle. The projection commutes with adding
+a box, since a partition outside cannot return. It also preserves the
+description \eqref{eq:hook}. We may therefore construct \(D\) on the
+smaller rectangle in deficit \(s\), extend it by zero on all other
+deficits and compose with the projection.

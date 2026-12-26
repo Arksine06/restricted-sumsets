@@ -1,0 +1,46 @@
+# Guide to the formal proof
+
+The following route starts at the public statements and works back to the constructions. File names are relative to [Restricted](Restricted). Names such as `Recovery.recover` are relative to `Restricted`. All public statements are accessible by importing `Restricted`. The [statement module](Challenge.lean) depends only on Mathlib. Its counterpart [Solution](Solution.lean) imports the full library and gives proofs. Read them separately, as they declare the same four names.
+
+## 1. Inspect the objects before inspecting the proof
+
+* [Basic](Restricted/Basic.lean) defines `sums h X` as the image of `X.powersetCard h` under summation. The elements of each summand set are distinct. Taking an image means that equal sums are counted once.
+* [Strict](Restricted/Strict.lean) defines `AP X n` using the index set `Finset.range n` and a nonzero step. Under the strict inequality, the order of every nonzero step is at least \(p>W+1\ge n+1\).
+* [OrbitsNormal](Restricted/OrbitsNormal.lean), [ZeroTables](Restricted/ZeroTables.lean) and [Shapes](Restricted/Shapes.lean) specify nonzero squares, the two models and an injective additive homomorphism followed by a translation. Two choices of a subgroup of order \(p\) need not be related by an automorphism of \(G\).
+* [Four](Restricted/Four.lean) gives the parallelogram predicate. The case \(k=l=2\) in [Complete](Restricted/Complete.lean) forces the cardinality to be four. This branch may overlap the progression branch. The enumeration counts the four-point family only once.
+* The ambient group in the classification has instances `AddCommGroup`, `Finite` and `DecidableEq`. A finite group admits such an equality decision procedure. Enumeration uses `Fintype` so that the universe of subsets is a finite set. The order condition is the strict inequality with `(Nat.card G).minFac`, which rules out the trivial group.
+
+## 2. How the proof closes
+
+[Classification](Restricted/Classification.lean) combines two independent constructions. The prime-field statement `prime_regular` is proved in [FieldComplete](Restricted/FieldComplete.lean). The projection theorem `sum_projection` is proved in [Quotient](Restricted/Quotient.lean). They discharge the inputs in `strict_of_inputs`. The equivalence `classification_iff_shapes` converts residue representatives to the square-set description. The intermediate interfaces isolate proof obligations. They are absent from the hypotheses of the final theorem.
+
+| Article | Formal construction |
+| --- | --- |
+| §2, actions and grading | [Derive](Restricted/Derive.lean), [Wedge](Restricted/Wedge.lean), [Grading](Restricted/Grading.lean), [StringData](Restricted/StringData.lean) construct the additive action on an exterior power, its grading and the lowering identity. [ProjectionDegree](Restricted/ProjectionDegree.lean) gives the degree obstruction for arbitrary companion coefficients. |
+| §2, recovery | [Recovery](Restricted/Recovery.lean), [RecoveryRoots](Restricted/RecoveryRoots.lean), [RecoveryEigen](Restricted/RecoveryEigen.lean) compare the two new coefficients at each degree and descend from the algebraic closure. [SpectrumWedge](Restricted/SpectrumWedge.lean) and [SpectrumModel](Restricted/SpectrumModel.lean) supply the spectral realization and the progression model, including zero step. |
+| §3 | [Diagonal](Restricted/Diagonal.lean), [Functional](Restricted/Functional.lean) and `Recovery.telescoping` implement the commutator comparison. The nonvanishing argument does not assume \(2s+1\) is a unit. |
+| §4.1 | [Uniform](Restricted/Uniform.lean) constructs the paired differences. The `Uniform*` files work with alternating arrays of factorial-weighted coefficients. Raising an entry models a derivative. Unit rescalings of a pair do not affect detection. [UniformBridge](Restricted/UniformBridge.lean) connects the small rectangles to the full exterior space. |
+| §§4.2–4.3 | [Duals](Restricted/Duals.lean) and [Certificates](Restricted/Certificates.lean) verify the seven functionals and nine minors. [SpectrumRecurrence](Restricted/SpectrumRecurrence.lean) and [SpectrumMinors](Restricted/SpectrumMinors.lean) recompute the columns using the action on tuples, independently of the rational determinant derivation. `wedge_test` in [FieldComplete](Restricted/FieldComplete.lean) covers all remaining parameters. |
+| §4.4 | [OrbitsSearch](Restricted/OrbitsSearch.lean) evaluates a finite search for sets missing zero. [OrbitsCoverage](Restricted/OrbitsCoverage.lean) proves coverage. [Orbits](Restricted/Orbits.lean) and [OrbitsCounts](Restricted/OrbitsCounts.lean) restore the translation and count the prime-field families. |
+| §5, lower bound | [Ordinary](Restricted/Ordinary.lean), [Fibers](Restricted/Fibers.lean) and [FibersLower](Restricted/FibersLower.lean) prove the multiplicity bound by induction. [FibersJordan](Restricted/FibersJordan.lean) supplies the annihilator on the blocks with repeated eigenvalues. |
+| §5, rigidity | [Frobenius](Restricted/Frobenius.lean), [FibersEntries](Restricted/FibersEntries.lean), [Projection](Restricted/Projection.lean) and [Quotient](Restricted/Quotient.lean) construct the entry tests and deduce injectivity. Lean uses the particular single-position operator arising from the Frobenius power. |
+| §6 | [Lifts](Restricted/Lifts.lean), [LiftsProjection](Restricted/LiftsProjection.lean) and [LiftsQuotient](Restricted/LiftsQuotient.lean) lift two-term relations and force the exceptional steps to have order exactly 11 or 17. |
+| Appendix A | [PairEntry](Restricted/PairEntry.lean) derives the oriented coordinates by a Pascal recurrence. [PairRatio](Restricted/PairRatio.lean) proves separation. [PairProjection](Restricted/PairProjection.lean), [PairClassification](Restricted/PairClassification.lean) and [Four](Restricted/Four.lean) close the remaining cases. |
+
+## 3. Enumeration and maximum sets
+
+[GroupCount](Restricted/GroupCount.lean) proves the counting implication for \(l\ge3\). [FourCount](Restricted/FourCount.lean) handles four-element sets separately. In [Enumeration](Restricted/Enumeration.lean), `equality_count` supplies the proved classification and `count_by_h` also handles \(h>n/2\). The result counts actual subsets of the ambient group, including translates. The exceptional correction counts all nonzero elements of \(G[p]\) and divides by the stabilizer size. It does not require a decomposition of the group into cyclic factors.
+
+[ZeroMaximum](Restricted/ZeroMaximum.lean) and the root theorem `zero_maximum` handle the shorter summand count \(3\le k\le l\). [ZeroDivisors](Restricted/ZeroDivisors.lean) removes this ordering restriction and treats the endpoints. The four conjuncts of `Zero.DivisorResult` give an upper bound, an attaining set, the exact family of all maximizers and its cardinality. The family is in `ZMod p`. The value for \(h=5\), \(p=17\) follows by normalizing the complementary sum. In general, replacing \(h\) by \(n-h\) turns a missing zero into a missing total sum. The translation argument is what forces that total to vanish here.
+
+## 4. Reproducible checks
+
+The [audit script](verify/audit.py) builds the proof library and checks the public declarations against the three standard axioms. A separate build of the Challenge emits four intentional placeholder warnings. The separate [declaration audit](verify/AllDeclarations.lean) uses Lean's environment to enumerate the constants of each imported project module, rejects local axioms and checks all their transitive axiom dependencies. Its count of theorem entries includes auxiliary proofs added by Lean. The Python computations below furnish independent numerical checks. None supply any premise to a Lean theorem.
+
+* [checks.py](verify/checks.py) parses the numerical rows of the three tables in the manuscript, including the unnumbered table in §4.4, and runs the other four scripts.
+* [certificates.py](verify/certificates.py) checks the one-box equations, the coverage of the small rectangles, the gcd of all minors by expansion over the dual numbers, and all 462 and 24,310 exceptional-field subsets.
+* [minors.py](verify/minors.py) evaluates the two displayed coordinates in each residual case, with exact integer division before reduction.
+* [zero.py](verify/zero.py) searches in increasing order with a bit set of attainable sums. It tests both factor orders and the endpoints for odd primes up to 23, with additional larger examples.
+* [groups.py](verify/groups.py) checks four-sets in both groups of order 49 and six-sets in both groups of order 121. The latter check examines all \(\binom{119}{4}=7,940,751\) sets containing a fixed ordered pair in each group. In the plane all distinct pairs can be carried to the chosen pair. In the cyclic group this is possible for a pair with unit difference. A set without any such pair is contained in a coset of the order-11 subgroup. The script separately tests all 462 sets in one such subgroup. The count then follows by comparing the classified families with the distinct generated sets.
+
+The paper's introductory discussion of previous results, bibliography, assertions about priority and general claims about publication status are outside the formal statements.
